@@ -1,5 +1,5 @@
 import type Supercluster from 'supercluster';
-import type { AppStation } from '$lib/radio-browser';
+import type { AppStation } from '#lib/radio-browser.ts';
 
 export type StationClusterProperties = {
 	stationIndex: number;

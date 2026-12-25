@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppStation } from '$lib/radio-browser';
+import type { AppStation } from '#lib/radio-browser.ts';
 
 vi.mock('mode-watcher', () => ({
 	mode: {
@@ -23,7 +23,7 @@ vi.mock('supercluster', () => ({
 	}
 }));
 
-vi.mock('$lib/components/custom/map-station-panel.svelte', async () => {
+vi.mock('#lib/components/custom/map-station-panel.svelte', async () => {
 	const { default: TestDouble } = await import('./radio-map-panel.test-double.svelte');
 
 	return {

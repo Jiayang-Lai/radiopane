@@ -1,10 +1,10 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import {
 	normalizeAppStation,
 	normalizeStreamUrl,
 	type AppStation,
 	type RadioBrowserStation
-} from '$lib/radio-browser';
+} from '#lib/radio-browser.ts';
 
 export type CustomStationDraft = {
 	name: string;

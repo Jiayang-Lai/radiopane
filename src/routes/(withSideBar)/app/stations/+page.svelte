@@ -1,18 +1,13 @@
 <script lang="ts">
-  import {
-    goto,
-    invalidateAll,
-    pushState,
-    replaceState,
-  } from "$app/navigation";
+  import { goto, invalidateAll } from "$app/navigation";
   import { page } from "$app/state";
   import { tick } from "svelte";
-  import StationCard from "$lib/components/custom/station-card.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import * as Empty from "$lib/components/ui/empty/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
-  import { Separator } from "$lib/components/ui/separator/index.js";
-  import { Spinner } from "$lib/components/ui/spinner/index.js";
+  import StationCard from "#lib/components/custom/station-card.svelte";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import * as Empty from "#lib/components/ui/empty/index.js";
+  import { Input } from "#lib/components/ui/input/index.js";
+  import { Separator } from "#lib/components/ui/separator/index.js";
+  import { Spinner } from "#lib/components/ui/spinner/index.js";
   import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
   import SearchIcon from "@lucide/svelte/icons/search";
   import type { PageData } from "./$types";
@@ -77,11 +72,11 @@
     const url = buildStationsUrl(query, 1);
 
     if (historyMode === "replace") {
-      replaceState(url, page.state);
+      goto(url, { shallow: true, replace: true, state: page.state });
       return;
     }
 
-    pushState(url, page.state);
+    goto(url, { shallow: true, state: page.state });
   }
 
   async function handleSearchSubmit(event: SubmitEvent) {
@@ -104,7 +99,7 @@
       isSearching = true;
 
       try {
-        await goto("/app/stations", { keepFocus: true, noScroll: true });
+        await goto("/app/stations", { reset: false });
         await tick();
         await data.stations.catch(() => undefined);
       } finally {
@@ -136,8 +131,7 @@
 
     try {
       await goto(buildStationsUrl(nextQuery, 1), {
-        keepFocus: true,
-        noScroll: true,
+        reset: false,
       });
 
       await tick();
@@ -159,7 +153,7 @@
     isSearching = true;
 
     try {
-      await goto("/app/stations", { keepFocus: true, noScroll: true });
+      await goto("/app/stations", { reset: false });
       await tick();
       await data.stations.catch(() => undefined);
     } finally {
@@ -217,8 +211,7 @@
 
     try {
       await goto(buildStationsUrl(query, 1), {
-        keepFocus: true,
-        noScroll: true,
+        reset: false,
         invalidateAll: true,
       });
 
@@ -238,9 +231,7 @@
     isSearching = true;
 
     try {
-      await goto(buildStationsUrl(data.query, nextPage), {
-        keepFocus: true,
-      });
+      await goto(buildStationsUrl(data.query, nextPage));
 
       await tick();
       await data.stations.catch(() => undefined);
@@ -392,7 +383,7 @@
 
       <div class="grid auto-rows-fr gap-2 md:gap-4 md:grid-cols-2 xl:grid-cols-3">
         {#each displayedStations as station, index}
-          <StationCard {station} />
+          <StationCard station={station} />
         {/each}
       </div>
 

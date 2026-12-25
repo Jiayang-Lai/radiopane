@@ -2,10 +2,10 @@
   import { invalidateAll } from '$app/navigation';
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import RadioMap from '$lib/components/custom/radio-map.svelte';
-  import * as Empty from '$lib/components/ui/empty/index.js';
-	import Button from '$lib/components/ui/button/button.svelte';
-  import { Spinner } from '$lib/components/ui/spinner/index.js';
+	import RadioMap from '#lib/components/custom/radio-map.svelte';
+  import * as Empty from '#lib/components/ui/empty/index.js';
+	import Button from '#lib/components/ui/button/button.svelte';
+  import { Spinner } from '#lib/components/ui/spinner/index.js';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();

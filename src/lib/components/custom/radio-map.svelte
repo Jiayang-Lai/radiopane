@@ -9,7 +9,7 @@
 	import 'leaflet/dist/leaflet.css';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-	import MapStationPanel from '$lib/components/custom/map-station-panel.svelte';
+	import MapStationPanel from '#lib/components/custom/map-station-panel.svelte';
 	import {
 		buildSelectedCluster,
 		buildStationFeatures,
@@ -19,9 +19,9 @@
 		type SelectedCluster,
 		type StationClusterProperties,
 		type StationFeature
-	} from '$lib/components/custom/radio-map.helpers';
-	import { Spinner } from '$lib/components/ui/spinner/index.js';
-	import type { AppStation } from '$lib/radio-browser';
+	} from '#lib/components/custom/radio-map.helpers.ts';
+	import { Spinner } from '#lib/components/ui/spinner/index.js';
+	import type { AppStation } from '#lib/radio-browser.ts';
 
 	type ClusterFeature = Supercluster.ClusterFeature<Supercluster.AnyProps>;
 

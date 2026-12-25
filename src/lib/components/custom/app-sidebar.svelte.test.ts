@@ -15,7 +15,7 @@ vi.mock('mode-watcher', () => ({
 	toggleMode: modeWatcherMock.toggleMode
 }));
 
-vi.mock('$lib/components/custom/app-sidebar-nav.svelte', async () => {
+vi.mock('#lib/components/custom/app-sidebar-nav.svelte', async () => {
 	const { default: MockSidebarNav } = await import('./app-sidebar-nav.test-double.svelte');
 
 	return {

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import AppSidebar from '$lib/components/custom/app-sidebar.svelte';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-	import { Toaster } from '$lib/components/ui/sonner/index.js';
-	import { Separator } from '$lib/components/ui/separator/index.js';
+	import AppSidebar from '#lib/components/custom/app-sidebar.svelte';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+	import { Toaster } from '#lib/components/ui/sonner/index.js';
+	import { Separator } from '#lib/components/ui/separator/index.js';
 	import { ModeWatcher } from "mode-watcher";
 
 	let { children } = $props();

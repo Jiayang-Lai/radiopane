@@ -3,12 +3,12 @@
 	import PlayIcon from '@lucide/svelte/icons/play';
 	import RadioIcon from '@lucide/svelte/icons/radio';
 	import XIcon from '@lucide/svelte/icons/x';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as ScrollArea from '$lib/components/ui/scroll-area/index.js';
-	import * as Drawer from '$lib/components/ui/drawer/index.js';
-	import { IsTailwindBreakpointUp } from '$lib/hooks/is-tailwind-breakpoint-up.svelte.js';
-	import { playerState, playStation, togglePlayback } from '$lib/player-state.svelte.js';
-	import type { AppStation } from '$lib/radio-browser';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as ScrollArea from '#lib/components/ui/scroll-area/index.js';
+	import * as Drawer from '#lib/components/ui/drawer/index.js';
+	import { IsTailwindBreakpointUp } from '#lib/hooks/is-tailwind-breakpoint-up.svelte.js';
+	import { playerState, playStation, togglePlayback } from '#lib/player-state.svelte.js';
+	import type { AppStation } from '#lib/radio-browser.ts';
 
 	type SelectedCluster = {
 		pointCount: number;
