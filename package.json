@@ -22,7 +22,7 @@
 		"@fontsource-variable/merriweather": "^5.2.6",
 		"@internationalized/date": "^3.12.1",
 		"@lucide/svelte": "^1.14.0",
-		"@playwright/test": "^1.59.1",
+		"@playwright/test": "^1.66.1",
 		"@sveltejs/adapter-auto": "^7.0.1",
 		"@sveltejs/adapter-cloudflare": "^7.2.8",
 		"@sveltejs/kit": "^2.59.1",
