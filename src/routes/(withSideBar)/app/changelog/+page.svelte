@@ -6,7 +6,7 @@
   };
   const changelog: ChangelogEntry[] = [
     {
-      version: "0.1.10",
+      version: "0.2.0",
       changes: [
         "Switched the map background to OpenFreeMap, which needs no API key.",
         "Restored the map attribution.",
