@@ -5,7 +5,10 @@
 	import Supercluster from 'supercluster';
 	import type * as GeoJSON from 'geojson';
 	import type * as Leaflet from 'leaflet';
+	import type { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 	import 'leaflet/dist/leaflet.css';
+	import 'maplibre-gl/dist/maplibre-gl.css';
+	import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 	import MapStationPanel from '$lib/components/custom/map-station-panel.svelte';
 	import {
 		buildSelectedCluster,
@@ -31,28 +34,23 @@
 	let selectedStation = $state<AppStation | null>(null);
 	let map: Leaflet.Map | null = null;
 	let markersLayer: Leaflet.LayerGroup | null = null;
-	let tileLayer: Leaflet.TileLayer | null = null;
+	let tileLayer: Leaflet.Layer | null = null;
 	let clusterIndex: Supercluster<StationClusterProperties> | null = null;
 	let markerStrokeColor = $state('currentColor');
 	let markerFillColor = $state('currentColor');
 	let clusterTextColor = $state('currentColor');
 	let currentTheme = $state(mode.current);
+	let hasWebGL = true;
 	const stationCount = $derived(stations.length);
 
-	const MAP_TILE_LAYERS = {
-		light: {
-			url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-			attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-			subdomains: 'abcd',
-			maxZoom: 20
-		},
-		dark: {
-			url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-			attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-			subdomains: 'abcd',
-			maxZoom: 20
-		}
+	const MAP_STYLES = {
+		light: 'https://tiles.openfreemap.org/styles/positron',
+		dark: 'https://tiles.openfreemap.org/styles/dark'
 	} as const;
+	const MAP_ATTRIBUTION =
+		'<a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+	// Vector layers declare no zoom limit, so the Leaflet map has to set one.
+	const MAX_MAP_ZOOM = 20;
 	const MAX_CLUSTER_FOCUS_ZOOM = 6;
 	const MAX_CLUSTER_ZOOM_STEP = 2;
 	const MAX_STATION_FOCUS_ZOOM = 12;
@@ -128,18 +126,18 @@
 		selectedCluster = clusterData;
 	}
 
-	function syncMapTheme(L: typeof import('leaflet')) {
-		if (!map) {
+	function syncMapTheme(createBaseLayer: typeof maplibreGL) {
+		// MapLibre needs WebGL2. Without it, keep the markers usable on a plain background.
+		if (!map || !hasWebGL) {
 			return;
 		}
 
-		const tileConfig = currentTheme === 'light' ? MAP_TILE_LAYERS.light : MAP_TILE_LAYERS.dark;
+		const style = currentTheme === 'light' ? MAP_STYLES.light : MAP_STYLES.dark;
 
 		tileLayer?.remove();
-		tileLayer = L.tileLayer(tileConfig.url, {
-			attribution: tileConfig.attribution,
-			subdomains: tileConfig.subdomains,
-			maxZoom: tileConfig.maxZoom
+		tileLayer = createBaseLayer({
+			style,
+			attributionControl: { customAttribution: MAP_ATTRIBUTION }
 		}).addTo(map);
 	}
 
@@ -236,11 +234,17 @@
 			}
 
 			syncMarkerColors();
-			const L = await import('leaflet');
+			const [L, { maplibreGL }, { setWorkerUrl }] = await Promise.all([
+				import('leaflet'),
+				import('@maplibre/maplibre-gl-leaflet'),
+				import('maplibre-gl')
+			]);
 
 			if (destroyed || !mapElement) {
 				return;
 			}
+
+			setWorkerUrl(maplibreWorkerUrl);
 
 			const worldBounds = L.latLngBounds(L.latLng(-60, -180), L.latLng(85, 180));
 
@@ -249,9 +253,9 @@
 				zoomControl: false,
 				worldCopyJump: true,
 				minZoom: 2,
+				maxZoom: MAX_MAP_ZOOM,
 				maxBounds: worldBounds,
-				maxBoundsViscosity: 1,
-				attributionControl: false
+				maxBoundsViscosity: 1
 			});
 
 			L.control
@@ -260,7 +264,8 @@
 				})
 				.addTo(map);
 
-			syncMapTheme(L);
+			hasWebGL = Boolean(document.createElement('canvas').getContext('webgl2'));
+			syncMapTheme(maplibreGL);
 
 			themeObserver = new MutationObserver(() => {
 				const nextTheme = mode.current;
@@ -271,7 +276,7 @@
 
 				currentTheme = nextTheme;
 				syncMarkerColors();
-				syncMapTheme(L);
+				syncMapTheme(maplibreGL);
 				renderVisibleMarkers(L, stations);
 			});
 
@@ -319,7 +324,7 @@
 			renderVisibleMarkers(L, stations);
 
 			mapReady = true;
-			mapError = null;
+			mapError = hasWebGL ? null : 'The map background needs WebGL, which this browser has turned off.';
 		}
 
 		void setupMap().catch(() => {
@@ -390,7 +395,8 @@
 		font: inherit;
 	}
 
-	:global(.leaflet-control-attribution) {
+	:global(.leaflet-container .leaflet-control-attribution) {
+		font-size: 0.6875rem;
 		background: color-mix(in oklab, var(--card) 82%, transparent);
 		color: var(--muted-foreground);
 		backdrop-filter: blur(10px);

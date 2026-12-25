@@ -73,6 +73,19 @@ test('selects a station from the real map and opens its details', async ({ page 
 		});
 	});
 
+	// Keeps the test independent of the basemap provider.
+	await page.route('https://tiles.openfreemap.org/**', async (route) => {
+		await route.fulfill({
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify({
+				version: 8,
+				sources: {},
+				layers: [{ id: 'background', type: 'background' }]
+			})
+		});
+	});
+
 	await page.goto('/app');
 	await expect(page.getByRole('heading', { name: 'Discover Radio Stations' })).toBeVisible();
 

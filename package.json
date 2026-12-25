@@ -1,7 +1,7 @@
 {
 	"name": "radiopane",
 	"private": true,
-	"version": "0.1.9",
+	"version": "0.1.10",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
@@ -58,8 +58,10 @@
 		"vitest": "^4.1.5"
 	},
 	"dependencies": {
+		"@maplibre/maplibre-gl-leaflet": "^0.1.4",
 		"icecast-metadata-player": "^1.17.13",
 		"leaflet": "^1.9.4",
+		"maplibre-gl": "^6.23.1",
 		"supercluster": "^8.0.1"
 	}
 }

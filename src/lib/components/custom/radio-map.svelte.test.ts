@@ -1,5 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/svelte';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppStation } from '$lib/radio-browser';
 
 vi.mock('mode-watcher', () => ({
@@ -85,9 +85,6 @@ vi.mock('leaflet', () => {
 			};
 		},
 		map: () => mapApi,
-		tileLayer: () => ({
-			addTo: () => ({ remove: vi.fn() })
-		}),
 		layerGroup: () => ({
 			addTo: vi.fn(),
 			clearLayers: vi.fn(),
@@ -98,6 +95,18 @@ vi.mock('leaflet', () => {
 		circleMarker: () => ({ ...chainable })
 	};
 });
+
+const { maplibreGL } = vi.hoisted(() => ({
+	maplibreGL: vi.fn(() => ({
+		addTo: () => ({ remove: vi.fn() })
+	}))
+}));
+
+vi.mock('@maplibre/maplibre-gl-leaflet', () => ({ maplibreGL }));
+
+vi.mock('maplibre-gl', () => ({
+	setWorkerUrl: vi.fn()
+}));
 
 import RadioMap from './radio-map.svelte';
 
@@ -157,6 +166,17 @@ function createStation(overrides: Partial<AppStation> = {}): AppStation {
 }
 
 describe('RadioMap', () => {
+	// jsdom has no WebGL, so each test states whether the browser supports it.
+	const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext');
+
+	beforeEach(() => {
+		getContext.mockReturnValue({} as never);
+	});
+
+	afterEach(() => {
+		maplibreGL.mockClear();
+	});
+
 	it('renders station count and initializes the map shell', async () => {
 		render(RadioMap, {
 			props: {
@@ -174,5 +194,16 @@ describe('RadioMap', () => {
 
 		expect(screen.getByTestId('radio-map-panel-cluster')).toHaveTextContent('none');
 		expect(screen.getByTestId('radio-map-panel-station')).toHaveTextContent('none');
+		expect(maplibreGL).toHaveBeenCalledOnce();
+	});
+
+	it('keeps the map usable without a background when WebGL is unavailable', async () => {
+		getContext.mockReturnValue(null);
+
+		render(RadioMap, { props: { stations: [createStation()] } });
+
+		expect(await screen.findByText(/needs WebGL/)).toBeInTheDocument();
+		expect(screen.queryByLabelText('Loading map')).not.toBeInTheDocument();
+		expect(maplibreGL).not.toHaveBeenCalled();
 	});
 });
