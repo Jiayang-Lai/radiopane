@@ -1,4 +1,4 @@
-import { STATIONS_PER_PAGE, fetchStations } from '$lib/radio-browser';
+import { STATIONS_PER_PAGE, fetchStations } from '#lib/radio-browser.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ fetch, url }) => {

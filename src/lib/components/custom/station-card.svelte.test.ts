@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppStation } from '$lib/radio-browser';
+import type { AppStation } from '#lib/radio-browser.ts';
 
 const playerStateMock = vi.hoisted(() => ({
 	playerState: {
@@ -14,7 +14,7 @@ const playerStateMock = vi.hoisted(() => ({
 	togglePlayback: vi.fn()
 }));
 
-vi.mock('$lib/player-state.svelte.js', () => ({
+vi.mock('#lib/player-state.svelte.js', () => ({
 	playerState: playerStateMock.playerState,
 	playStation: playerStateMock.playStation,
 	togglePlayback: playerStateMock.togglePlayback

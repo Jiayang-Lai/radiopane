@@ -1,9 +1,9 @@
 <script lang="ts">
   import { invalidateAll } from "$app/navigation";
-  import StationCard from "$lib/components/custom/station-card.svelte";
-  import { Button } from "$lib/components/ui/button/index.js";
-  import * as Empty from "$lib/components/ui/empty/index.js";
-  import { Spinner } from "$lib/components/ui/spinner/index.js";
+  import StationCard from "#lib/components/custom/station-card.svelte";
+  import { Button } from "#lib/components/ui/button/index.js";
+  import * as Empty from "#lib/components/ui/empty/index.js";
+  import { Spinner } from "#lib/components/ui/spinner/index.js";
   import type { PageData } from "./$types";
   import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
 

@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { toast } from 'svelte-sonner';
 	import BugIcon from '@lucide/svelte/icons/bug';
 	import RefreshCcwIcon from '@lucide/svelte/icons/refresh-ccw';
 	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import Trash2Icon from '@lucide/svelte/icons/trash-2';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Empty from '$lib/components/ui/empty/index.js';
-	import { CUSTOM_STATIONS_STORAGE_KEY } from '$lib/custom-stations.js';
-	import { CURRENT_STATION_STORAGE_KEY, stopPlayback } from '$lib/player-state.svelte.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Empty from '#lib/components/ui/empty/index.js';
+	import { CUSTOM_STATIONS_STORAGE_KEY } from '#lib/custom-stations.js';
+	import { CURRENT_STATION_STORAGE_KEY, stopPlayback } from '#lib/player-state.svelte.js';
 
 	type StorageEntry = {
 		key: string;
