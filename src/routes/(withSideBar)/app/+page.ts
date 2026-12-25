@@ -1,4 +1,4 @@
-import { fetchStations } from '$lib/radio-browser';
+import { fetchStations } from '#lib/radio-browser.ts';
 import type { PageLoad } from './$types';
 
 const DISCOVER_STATION_COUNT = 12;

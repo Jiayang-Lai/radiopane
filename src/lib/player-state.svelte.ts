@@ -1,10 +1,7 @@
-import IcecastMetadataPlayer, {
-	type IcyMetadata,
-	type OggMetadata
-} from 'icecast-metadata-player';
-import { browser } from '$app/environment';
+import IcecastMetadataPlayer, { type IcyMetadata, type OggMetadata } from 'icecast-metadata-player';
+import { browser } from '$app/env';
 import { toast } from 'svelte-sonner';
-import { normalizeAppStation, type AppStation } from '$lib/radio-browser';
+import { normalizeAppStation, type AppStation } from '#lib/radio-browser.ts';
 
 type StreamMetadata = IcyMetadata & OggMetadata;
 

@@ -3,7 +3,7 @@
 	import PlayCircleIcon from '@lucide/svelte/icons/play-circle';
 	import StarIcon from '@lucide/svelte/icons/star';
 	import ZapIcon from '@lucide/svelte/icons/zap';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 </script>
 
 <main class="relative min-h-screen w-full overflow-hidden bg-linear-to-br from-slate-900 via-slate-800 to-slate-900">

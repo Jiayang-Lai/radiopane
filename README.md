@@ -25,6 +25,7 @@ Try out the application here: [radiopane](https://radio.humblehamster.com/).
 - [Tailwind CSS](https://tailwindcss.com/)
 - [shadcn/ui](https://ui.shadcn.com/)
 - [Leaflet](https://leafletjs.com/) for map rendering
+- [OpenFreeMap](https://openfreemap.org/) basemaps, drawn with [MapLibre GL JS](https://maplibre.org/) (no API key needed)
 - [Supercluster](https://github.com/mapbox/supercluster) for map clustering
 - [icecast-metadata-player](https://github.com/eshaz/icecast-metadata-js/tree/main/src/icecast-metadata-player#readme) for streaming
 - [Cloudflare Pages](https://pages.cloudflare.com/) for hosting

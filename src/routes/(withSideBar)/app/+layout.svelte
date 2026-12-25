@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { playerState, togglePlayback } from '$lib/player-state.svelte.js';
-	import PlayerWidget from '$lib/components/custom/player-widget.svelte';
+	import { playerState, togglePlayback } from '#lib/player-state.svelte.js';
+	import PlayerWidget from '#lib/components/custom/player-widget.svelte';
 
 	let { children } = $props();
 	let playerCollapsed = $state(false);

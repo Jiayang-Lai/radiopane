@@ -38,8 +38,8 @@
 </script>
 
 <script lang="ts">
-	import AppSidebarNav from '$lib/components/custom/app-sidebar-nav.svelte';
-	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+	import AppSidebarNav from '#lib/components/custom/app-sidebar-nav.svelte';
+	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import { mode, toggleMode } from 'mode-watcher';
 	import type { ComponentProps } from 'svelte';
 

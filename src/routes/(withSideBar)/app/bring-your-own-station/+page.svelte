@@ -6,18 +6,18 @@
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import Trash2Icon from '@lucide/svelte/icons/trash-2';
 	import UploadIcon from '@lucide/svelte/icons/upload';
-	import StationCard from '$lib/components/custom/station-card.svelte';
+	import StationCard from '#lib/components/custom/station-card.svelte';
 	import {
 		addCustomStation,
 		importCustomStations,
 		listCustomStations,
 		removeCustomStation,
 		type CustomStationDraft
-	} from '$lib/custom-stations.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Empty from '$lib/components/ui/empty/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import type { AppStation } from '$lib/radio-browser';
+	} from '#lib/custom-stations.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Empty from '#lib/components/ui/empty/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import type { AppStation } from '#lib/radio-browser.ts';
 
 	const emptyDraft = (): CustomStationDraft => ({
 		name: '',

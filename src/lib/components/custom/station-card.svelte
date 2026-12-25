@@ -2,13 +2,13 @@
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import CopyIcon from '@lucide/svelte/icons/copy';
 	import type { Snippet } from 'svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
-	import { cn } from '$lib/utils.js';
-	import { playerState, playStation, togglePlayback } from '$lib/player-state.svelte.js';
-	import type { AppStation } from '$lib/radio-browser';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
+	import { cn } from '#lib/utils.js';
+	import { playerState, playStation, togglePlayback } from '#lib/player-state.svelte.js';
+	import type { AppStation } from '#lib/radio-browser.ts';
 
 	let {
 		station = null,

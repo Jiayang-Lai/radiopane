@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AppStation } from '$lib/radio-browser';
+import type { AppStation } from '#lib/radio-browser.ts';
 import {
 	buildSelectedCluster,
 	buildStationFeatures,
